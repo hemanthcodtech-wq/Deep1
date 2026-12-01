@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #073B78;
+  --color-royal-blue: #005DB5;
+  --color-green-primary: #48A923;
+  --color-navy-dark: #082544;
+  --color-green-light: #EAF7E3;
+  --color-blue-light: #EDF6FF;
+  --color-bg-secondary: #F7FAFC;
+  --color-text-primary: #142438;
+  --color-text-secondary: #64748B;
+  --color-border-subtle: #E2E8F0;
+
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --navy-primary: #073B78;
+  --royal-blue: #005DB5;
+  --green-primary: #48A923;
+  --navy-dark: #082544;
+  --green-light: #EAF7E3;
+  --blue-light: #EDF6FF;
+  --bg-white: #FFFFFF;
+  --bg-secondary: #F7FAFC;
+  --text-primary: #142438;
+  --text-secondary: #64748B;
+  --border-color: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-white);
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+}
+
+.hero-heading {
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 4.25rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.container-custom {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Focus visibility for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid #005DB5;
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: #073B78;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Lenis recommended styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom subtle card hover */
+.premium-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease;
+}
+
+@media (hover: hover) {
+  .premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px -12px rgba(7, 59, 120, 0.12);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area bottom padding for mobile sticky bar */
+.safe-bottom-padding {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
