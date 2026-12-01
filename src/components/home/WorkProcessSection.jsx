@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CheckSquare, ClipboardList, MessageSquareText, Sparkles } from 'lucide-react';
 import Reveal from '../animations/Reveal';
-import { useReducedMotionPref } from '../../hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotionPref } from '../../hooks/useMediaQuery';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,50 +37,33 @@ const PROCESS_STEPS = [
 export default function WorkProcessSection({ bgClass = 'bg-white' }) {
   const sectionRef = useRef(null);
   const desktopLineRef = useRef(null);
-  const mobileLineRef = useRef(null);
   const prefersReduced = useReducedMotionPref();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   useEffect(() => {
-    if (prefersReduced || !sectionRef.current) return undefined;
+    if (prefersReduced || !isDesktop || !sectionRef.current || !desktopLineRef.current) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
-      if (desktopLineRef.current) {
-        gsap.fromTo(
-          desktopLineRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 72%',
-              end: 'center 55%',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-
-      if (mobileLineRef.current) {
-        gsap.fromTo(
-          mobileLineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 75%',
-              end: 'bottom 70%',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
+      gsap.fromTo(
+        desktopLineRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 72%',
+            end: 'center 55%',
+            scrub: 0.6,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [prefersReduced]);
+  }, [prefersReduced, isDesktop]);
 
   return (
     <section ref={sectionRef} className={`${bgClass} py-16 sm:py-20 lg:py-24`} id="our-process">
@@ -136,13 +119,8 @@ export default function WorkProcessSection({ bgClass = 'bg-white' }) {
         <div className="relative mt-10 pl-8 lg:hidden">
           <div
             aria-hidden="true"
-            className="absolute bottom-4 left-3.5 top-4 w-0.5 bg-[#E2E8F0]"
-          >
-            <div
-              ref={mobileLineRef}
-              className="h-full w-full origin-top bg-gradient-to-b from-[#073B78] via-[#005DB5] to-[#48A923]"
-            />
-          </div>
+            className="absolute bottom-4 left-3.5 top-4 w-0.5 bg-gradient-to-b from-[#073B78] via-[#005DB5] to-[#48A923]"
+          />
 
           <div className="space-y-6">
             {PROCESS_STEPS.map((step, index) => {

@@ -31,13 +31,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Company */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block rounded-xl bg-white px-3.5 py-2 shadow-sm">
+            <Link to="/" className="inline-block rounded-xl bg-white px-4 py-2.5 shadow-sm">
               <img
                 src={logoImg}
                 alt="DeepCleaningCare"
-                className="h-10 w-auto object-contain"
-                width="180"
-                height="40"
+                className="h-12 w-auto object-contain sm:h-14"
+                width="230"
+                height="56"
               />
             </Link>
             <p className="text-sm leading-relaxed text-white/75">

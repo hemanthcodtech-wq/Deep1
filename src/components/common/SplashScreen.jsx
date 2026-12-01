@@ -181,7 +181,7 @@ export default function SplashScreen() {
               <img
                 src={logoImg}
                 alt={BUSINESS_CONFIG.brandName}
-                className="h-14 w-auto object-contain sm:h-16"
+                className="h-16 w-auto object-contain sm:h-20"
               />
             </motion.div>
 

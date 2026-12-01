@@ -2,23 +2,25 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useReducedMotionPref } from '../../hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotionPref } from '../../hooks/useMediaQuery';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll() {
   const prefersReduced = useReducedMotionPref();
+  const isDesktopPointer = useMediaQuery('(min-width: 1024px) and (pointer: fine)');
 
   useEffect(() => {
-    if (prefersReduced) {
+    // Only run Lenis smooth wheel on desktop fine-pointer devices;
+    // mobile/touch uses native OS hardware-accelerated scrolling for maximum responsiveness.
+    if (prefersReduced || !isDesktopPointer) {
       return undefined;
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
     });
 
     window.__dccLenis = lenis;
@@ -44,7 +46,7 @@ export default function SmoothScroll() {
         delete window.__dccLenis;
       }
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, isDesktopPointer]);
 
   return null;
 }

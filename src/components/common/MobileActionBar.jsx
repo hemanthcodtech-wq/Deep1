@@ -7,7 +7,7 @@ export default function MobileActionBar() {
 
   return (
     <div
-      className="safe-bottom-padding fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 shadow-[0_-6px_20px_rgba(8,37,68,0.08)] backdrop-blur-md md:hidden"
+      className="safe-bottom-padding fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white shadow-[0_-6px_20px_rgba(8,37,68,0.08)] md:hidden"
       role="navigation"
       aria-label="Mobile quick actions"
     >

@@ -76,13 +76,22 @@ export default function Navbar() {
 
   const isServicesActive = pathname.startsWith('/services');
 
-  // Scroll listener for compact header
+  // Scroll listener for compact header (rAF-throttled)
   useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const isScrolled = window.scrollY > 24;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+    };
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    update();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -143,9 +152,9 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 w-full transition-shadow duration-300 ${
           scrolled
-            ? 'bg-white/95 shadow-[0_10px_32px_rgba(7,59,120,0.09)] backdrop-blur-md'
+            ? 'bg-white shadow-[0_10px_32px_rgba(7,59,120,0.09)] lg:bg-white/95 lg:backdrop-blur-md'
             : 'border-b border-[#E2E8F0] bg-white'
         }`}
       >
@@ -191,7 +200,7 @@ export default function Navbar() {
         <div className="container-custom">
           <div
             className={`flex items-center justify-between gap-4 transition-[height] duration-300 ${
-              scrolled ? 'h-16 lg:h-[68px]' : 'h-[72px] lg:h-[82px]'
+              scrolled ? 'h-[68px] lg:h-[74px]' : 'h-[78px] lg:h-[88px]'
             }`}
           >
             {/* Logo */}
@@ -204,10 +213,10 @@ export default function Navbar() {
                 src={logoImg}
                 alt="DeepCleaningCare logo"
                 className={`w-auto object-contain transition-[height] duration-300 ${
-                  scrolled ? 'h-9 sm:h-10' : 'h-10 sm:h-12'
+                  scrolled ? 'h-10 sm:h-12' : 'h-12 sm:h-14 lg:h-16'
                 }`}
-                width="210"
-                height="48"
+                width="260"
+                height="64"
               />
             </Link>
 
@@ -440,7 +449,7 @@ export default function Navbar() {
       </header>
 
       {/* Spacer matching fixed header height */}
-      <div className="h-[72px] lg:h-[115px]" aria-hidden="true" />
+      <div className="h-[78px] lg:h-[121px]" aria-hidden="true" />
 
       {/* Premium Mobile Navigation Drawer rendered via portal */}
       {typeof document !== 'undefined' &&
@@ -480,7 +489,7 @@ export default function Navbar() {
                       <img
                         src={logoImg}
                         alt="DeepCleaningCare"
-                        className="h-9 w-auto object-contain"
+                        className="h-11 w-auto object-contain"
                       />
                     </div>
                     <button

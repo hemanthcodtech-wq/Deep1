@@ -1,29 +1,30 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useReducedMotionPref } from '../../hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotionPref } from '../../hooks/useMediaQuery';
 
 /**
- * Scroll-linked image reveal & un-reveal container.
- * Continuously scrubs scale, vertical parallax, and opacity as the user scrolls past.
+ * Scroll-linked image reveal & un-reveal container (desktop only for zero mobile scroll overhead).
  */
-export default function ScrollScrubImage({
-  children,
-  className = '',
-}) {
+export default function ScrollScrubImage({ children, className = '' }) {
   const containerRef = useRef(null);
   const prefersReduced = useReducedMotionPref();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 0.95', 'end 0.15'],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0.94, 1.0, 1.0, 0.96]);
-  const opacity = useTransform(scrollYProgress, [0, 0.18, 0.85, 1], [0.55, 1, 1, 0.68]);
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -14]);
+  const scale = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0.95, 1.0, 1.0, 0.96]);
+  const opacity = useTransform(scrollYProgress, [0, 0.18, 0.85, 1], [0.65, 1, 1, 0.72]);
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], [16, 0, -12]);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+  if (prefersReduced || !isDesktop) {
+    return (
+      <div ref={containerRef} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (

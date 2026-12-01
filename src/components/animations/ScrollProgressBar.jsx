@@ -1,8 +1,9 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { useReducedMotionPref } from '../../hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotionPref } from '../../hooks/useMediaQuery';
 
 export default function ScrollProgressBar() {
   const prefersReduced = useReducedMotionPref();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -10,7 +11,7 @@ export default function ScrollProgressBar() {
     restDelta: 0.001,
   });
 
-  if (prefersReduced) return null;
+  if (prefersReduced || !isDesktop) return null;
 
   return (
     <motion.div
